@@ -1,0 +1,48 @@
+<h2 mat-dialog-title class="dlg-title"><mat-icon class="ic ic-green" aria-hidden="true">receipt_long</mat-icon>Order information</h2>
+@if (singleOrder) {
+  <mat-dialog-content class="mat-typography">
+    <p class="order-code"><span class="chip">Order {{singleOrder.orderCode}}</span></p>
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 order-detail-table">
+      <!-- Name Column -->
+      <ng-container matColumnDef="name"> <!-- related with displayedColumns -->
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let element">{{element.name}}</td>
+      </ng-container>
+      <!-- Price Column -->
+      <ng-container matColumnDef="price">
+        <th mat-header-cell *matHeaderCellDef>Price</th>
+        <td mat-cell *matCellDef="let element">{{element.price | currency : '₺'}}</td>
+      </ng-container>
+      <!-- Quantity Column -->
+      <ng-container matColumnDef="quantity">
+        <th mat-header-cell *matHeaderCellDef>Quantity</th>
+        <td mat-cell *matCellDef="let element">{{element.quantity}}</td>
+      </ng-container>
+      <!-- totalPrice Column -->
+      <ng-container matColumnDef="totalPrice">
+        <th mat-header-cell *matHeaderCellDef>Total Price</th>
+        <td mat-cell *matCellDef="let element" class="red-text">{{(element.price * element.quantity) | currency : '₺'}}</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row (click)="clickedRows.add(row)" [class.order-detail-row-is-clicked]="clickedRows.has(row)"
+        *matRowDef="let row; columns: displayedColumns;">
+      </tr>
+    </table>
+    <table class="table-full-width">
+      <thead>
+        <tr> <th colspan="4" class="text-right">Total Price</th> </tr>
+      </thead>
+      <tbody>
+        <tr> <td class="text-right red-text font-20">{{totalPrice | currency : '₺'}}</td> </tr>
+        <tr> <td class="text-right font-12"><strong>Address : {{singleOrder.address}}</strong></td> </tr>
+        <tr> <td class="text-right font-12"><strong>Description : {{singleOrder.description}}</strong></td> </tr>
+      </tbody>
+    </table>
+  </mat-dialog-content>
+}
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>Close</button>
+  @if (!singleOrder?.completed) {
+    <button mat-flat-button type="button" [mat-dialog-close]="data" cdkFocusInitial (click)="completeOrder()">Complete order</button>
+  }
+</mat-dialog-actions>

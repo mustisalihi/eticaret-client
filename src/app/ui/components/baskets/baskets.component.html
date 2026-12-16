@@ -1,0 +1,42 @@
+<header class="head">
+  <h2 id="basket-title">{{ 'basket.title' | t }} ({{ state.count() }})</h2>
+  @if (isDrawer) {
+    <button mat-icon-button type="button" aria-label="Close" (click)="close()"><mat-icon>close</mat-icon></button>
+  }
+</header>
+<div class="basket-body">
+  @if (state.items().length === 0) {
+    <app-empty-state icon="shopping_cart" [title]="'basket.empty' | t" [text]="'basket.emptyText' | t">
+      <a mat-flat-button routerLink="/products/1" (click)="close()">{{ 'basket.continue' | t }}</a>
+    </app-empty-state>
+  } @else {
+    <ul class="lines">
+      @for (item of state.items(); track item.basketItemId) {
+        <li class="line">
+          <div class="info">
+            <div class="name">{{ item.name }}</div>
+            <div class="unit muted">{{ item.price | currency:'TRY':'symbol-narrow' }}</div>
+            <div class="stepper">
+              <button mat-icon-button type="button" (click)="change(item, -1)" [disabled]="item.quantity <= 1 || busy" aria-label="Decrease"><mat-icon>remove</mat-icon></button>
+              <span class="qty">{{ item.quantity }}</span>
+              <button mat-icon-button type="button" (click)="change(item, 1)" [disabled]="busy" aria-label="Increase"><mat-icon>add</mat-icon></button>
+            </div>
+          </div>
+          <div class="side">
+            <div class="total">{{ item.price * item.quantity | currency:'TRY':'symbol-narrow' }}</div>
+            <button mat-icon-button type="button" class="trash" (click)="remove(item)" [attr.aria-label]="'basket.remove' | t"><mat-icon>delete_outline</mat-icon></button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>
+@if (state.items().length > 0) {
+  <div class="summary">
+    <div class="row-sum"><span>{{ 'basket.subtotal' | t }}</span><span>{{ state.total() | currency:'TRY':'symbol-narrow' }}</span></div>
+    <div class="row-sum grand"><span>{{ 'basket.total' | t }}</span><span>{{ state.total() | currency:'TRY':'symbol-narrow' }}</span></div>
+    <button type="button" mat-flat-button class="w-100" (click)="checkout()">
+      <mat-icon aria-hidden="true">lock</mat-icon>{{ 'basket.checkout' | t }}
+    </button>
+  </div>
+}

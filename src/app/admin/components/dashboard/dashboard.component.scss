@@ -1,0 +1,42 @@
+.dash { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.wide { grid-column: 1 / -1; }
+.chart-panel { grid-column: span 3; }
+.live { grid-column: span 1; }
+@media (max-width: 1199.98px) { .chart-panel { grid-column: 1 / -1; } .live { grid-column: 1 / -1; } .dash { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .dash { grid-template-columns: 1fr; } }
+.sk-tile { height: 128px; border-radius: 16px; }
+.tile {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--mat-sys-on-surface);
+    border-top: 4px solid var(--mat-sys-primary);
+    cursor: pointer;
+    border: 0; box-shadow: var(--card-shadow);
+    border-top: 4px solid var(--mat-sys-primary);
+    border-radius: 16px;
+    background: var(--mat-sys-surface-container-low);
+}
+.tile .mat-icon { color: var(--mat-sys-primary); }
+.tile .label { font-size: .85rem; color: var(--mat-sys-on-surface-variant); }
+.tile strong { font-size: 1.7rem; font-weight: 600; color: var(--mat-sys-on-primary-container); }
+.tile small { color: var(--mat-sys-on-surface-variant); }
+.tile small.warn { color: var(--mat-sys-error); }
+.panel { padding: 18px 20px; height: 100%; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.panel-head h2 { margin: 0; font-size: 1.15rem; font-weight: 500; }
+.chart { width: 100%; height: auto; }
+.chart .grid { stroke: var(--mat-sys-outline-variant); stroke-dasharray: 3 4; }
+.chart .axis { fill: var(--mat-sys-on-surface-variant); font-size: 11px; }
+.chart .val { fill: var(--mat-sys-on-surface); font-size: 11px; font-weight: 600; }
+.chart .bar { fill: var(--mat-sys-primary); }
+.chart .bar:hover { fill: var(--mat-sys-tertiary); }
+.muted { color: var(--mat-sys-on-surface-variant); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--mat-sys-primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--mat-sys-primary) 25%, transparent); }
+.live ul { list-style: none; margin: 0; padding: 0; }
+.live li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+.live li span { flex: 1; }
+.live li small { color: var(--mat-sys-on-surface-variant); }
+.live li .mat-icon { color: var(--mat-sys-tertiary); }

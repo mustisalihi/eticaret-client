@@ -1,0 +1,38 @@
+<button mat-icon-button type="button" class="close" (click)="close()" aria-label="Close"><mat-icon>close</mat-icon></button>
+<div class="qv">
+  <div class="qv-media">
+    @if (product.imageUrl) {
+      <img [src]="product.imageUrl" [alt]="product.name">
+    } @else {
+      <mat-icon class="no-img" aria-hidden="true">image</mat-icon>
+    }
+  </div>
+  <div class="qv-info">
+    <h2>{{ product.name }}</h2>
+    <div class="price">{{ product.price | currency:'TRY':'symbol-narrow' }}</div>
+    @if (product.stock === 0) {
+      <span class="chip bad">{{ 'product.outOfStock' | t }}</span>
+    } @else if (product.stock <= 5) {
+      <span class="chip warn">{{ 'product.onlyLeft' | t: { n: product.stock } }}</span>
+    } @else {
+      <span class="chip ok">{{ 'product.inStock' | t }}</span>
+    }
+    <div class="qty-row">
+      <span class="muted">{{ 'product.quantity' | t }}</span>
+      <div class="stepper">
+        <button mat-icon-button type="button" (click)="change(-1)" [disabled]="quantity <= 1"><mat-icon>remove</mat-icon></button>
+        <span class="qty">{{ quantity }}</span>
+        <button mat-icon-button type="button" (click)="change(1)" [disabled]="quantity >= product.stock"><mat-icon>add</mat-icon></button>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" mat-flat-button (click)="add()" [disabled]="product.stock === 0 || adding">
+        <mat-icon aria-hidden="true">add_shopping_cart</mat-icon>{{ 'product.addToBasket' | t }}
+      </button>
+      <button type="button" mat-stroked-button (click)="toggleWish()">
+        <mat-icon class="ic ic-pink" aria-hidden="true">{{ wishlist.has(product.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+      </button>
+    </div>
+    <a class="details" [routerLink]="['/product', product.id]" (click)="close()">{{ 'product.viewDetails' | t }} →</a>
+  </div>
+</div>

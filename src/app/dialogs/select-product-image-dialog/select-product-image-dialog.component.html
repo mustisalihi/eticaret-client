@@ -1,0 +1,21 @@
+<h2 mat-dialog-title class="dlg-title"><mat-icon class="ic ic-green" aria-hidden="true">photo_library</mat-icon>Product images</h2>
+<mat-dialog-content class="mat-typography">
+  <app-fileupload [options]="options"></app-fileupload>
+
+  @for (image of images; track image) {
+    <mat-card class="product-image-card">
+      <mat-card-header>
+        <input class="showCase" type="radio" name="img" (click)="showCase(image.id)"/>
+      </mat-card-header>
+      <img mat-card-image [src]="image.path">
+      <mat-card-content></mat-card-content>
+      <mat-card-actions>
+        <button mat-button type="button" class="danger-text" (click)="deleteImage(image.id)"><mat-icon class="ic ic-red" aria-hidden="true">delete</mat-icon>Delete</button>
+      </mat-card-actions>
+    </mat-card>
+  }
+
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" [mat-dialog-close]="true" cdkFocusInitial>Close</button>
+</mat-dialog-actions>

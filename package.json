@@ -1,0 +1,47 @@
+{
+  "name": "client",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "private": true,
+  "dependencies": {
+    "@abacritt/angularx-social-login": "^2.6.0",
+    "@angular/cdk": "^22.3.2",
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "^22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/forms": "^22.3.2",
+    "@angular/localize": "^22.3.2",
+    "@angular/material": "^22.3.2",
+    "@angular/platform-browser": "^22.3.2",
+    "@angular/router": "^22.3.2",
+    "@auth0/angular-jwt": "^5.2.0",
+    "@microsoft/signalr": "^11.0.0",
+    "ngx-file-drop": "^16.0.0",
+    "ngx-scanner-qrcode": "^1.8.1",
+    "ngx-spinner": "^22.0.1",
+    "ngx-toastr": "^20.0.5",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.3.0",
+    "zone.js": "^0.16.3"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.2",
+    "@types/jasmine": "^5.1.15",
+    "istanbul-lib-instrument": "^6.0.3",
+    "jasmine-core": "^5.13.0",
+    "karma": "^6.4.4",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "^2.3.0",
+    "typescript": "~6.0.3"
+  }
+}

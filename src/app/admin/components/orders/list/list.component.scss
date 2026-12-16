@@ -1,0 +1,20 @@
+table {
+    width: 100%;
+}
+.edit-icon,
+.delete-icon,
+.photo-icon,
+.qrcode-icon,
+.info-icon,
+.completed-icon {
+    width: 56px;
+    padding-inline: 4px !important;
+}
+.verified {
+    width: 28px;
+    height: 28px;
+}
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+.search-field { flex: 1 1 260px; max-width: 360px; }
+.search-field .mat-icon { margin: 0 8px 0 12px; color: var(--mat-sys-on-surface-variant); }
+.empty-row { padding: 24px; text-align: center; color: var(--mat-sys-on-surface-variant); }

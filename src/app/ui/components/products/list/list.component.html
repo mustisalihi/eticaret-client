@@ -1,0 +1,56 @@
+<div class="page">
+  <form class="filters" (ngSubmit)="apply()">
+    <mat-form-field appearance="fill" class="f search" subscriptSizing="dynamic">
+      <mat-label>{{ 'filters.search' | t }}</mat-label>
+      <input matInput id="f-search" name="search" [(ngModel)]="filters.search" autocomplete="off">
+    </mat-form-field>
+    <mat-form-field appearance="fill" class="f" subscriptSizing="dynamic">
+      <mat-label>{{ 'filters.minPrice' | t }}</mat-label>
+      <input matInput id="f-min" name="min" type="number" min="0" [(ngModel)]="filters.minPrice">
+    </mat-form-field>
+    <mat-form-field appearance="fill" class="f" subscriptSizing="dynamic">
+      <mat-label>{{ 'filters.maxPrice' | t }}</mat-label>
+      <input matInput id="f-max" name="max" type="number" min="0" [(ngModel)]="filters.maxPrice">
+    </mat-form-field>
+    <mat-form-field appearance="fill" class="f" subscriptSizing="dynamic">
+      <mat-label>{{ 'filters.sort' | t }}</mat-label>
+      <mat-select name="sort" [(ngModel)]="filters.sortBy" (selectionChange)="apply()">
+        <mat-option value="newest">{{ 'sort.newest' | t }}</mat-option>
+        <mat-option value="oldest">{{ 'sort.oldest' | t }}</mat-option>
+        <mat-option value="priceAsc">{{ 'sort.priceAsc' | t }}</mat-option>
+        <mat-option value="priceDesc">{{ 'sort.priceDesc' | t }}</mat-option>
+        <mat-option value="nameAsc">{{ 'sort.nameAsc' | t }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <div class="f check">
+      <mat-slide-toggle name="stock" [(ngModel)]="filters.inStockOnly" (change)="apply()">{{ 'filters.inStock' | t }}</mat-slide-toggle>
+    </div>
+    <div class="f buttons">
+      <button type="submit" mat-flat-button>{{ 'filters.apply' | t }}</button>
+      @if (hasFilters) {
+        <button type="button" mat-stroked-button (click)="reset()">{{ 'filters.reset' | t }}</button>
+      }
+    </div>
+  </form>
+
+  @if (loading && !products.length) {
+    <app-product-skeleton [count]="pageSize"></app-product-skeleton>
+  } @else if (!products.length) {
+    <app-empty-state icon="search_off" [title]="'list.empty' | t" [text]="'list.emptyText' | t">
+      @if (hasFilters) {
+        <button type="button" mat-flat-button (click)="reset()">{{ 'filters.reset' | t }}</button>
+      }
+    </app-empty-state>
+  } @else {
+    <div class="grid" [class.dim]="loading">
+      @for (product of products; track product.id) {
+        <app-product-card [product]="product" (quickView)="openQuickView($event)"></app-product-card>
+      }
+    </div>
+
+    @if (totalPageCount > 1) {
+      <mat-paginator [length]="totalProductCount" [pageSize]="pageSize" [pageIndex]="currentPageNo - 1"
+        [hidePageSize]="true" [showFirstLastButtons]="true" (page)="goTo($event.pageIndex + 1)" aria-label="Pagination"></mat-paginator>
+    }
+  }
+</div>

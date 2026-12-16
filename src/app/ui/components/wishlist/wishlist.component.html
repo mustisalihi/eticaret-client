@@ -1,0 +1,27 @@
+<div class="page">
+  <h1 class="page-title">{{ 'wishlist.title' | t }}</h1>
+  @if (!wishlist.items().length) {
+    <app-empty-state icon="favorite_border" [title]="'wishlist.empty' | t" [text]="'wishlist.emptyText' | t">
+      <a mat-flat-button routerLink="/products/1">{{ 'basket.continue' | t }}</a>
+    </app-empty-state>
+  } @else {
+    <div class="grid">
+      @for (item of wishlist.items(); track item.id) {
+        <mat-card appearance="outlined" class="w-card">
+          <a [routerLink]="['/product', item.id]" class="media">
+            @if (item.imageUrl) { <img [src]="item.imageUrl" [alt]="item.name" loading="lazy"> }
+            @else { <mat-icon class="no-img">image</mat-icon> }
+          </a>
+          <div class="body">
+            <a class="name" [routerLink]="['/product', item.id]">{{ item.name }}</a>
+            <div class="price">{{ item.price | currency:'TRY':'symbol-narrow' }}</div>
+            <div class="actions">
+              <button type="button" mat-flat-button (click)="add(item)">{{ 'product.add' | t }}</button>
+              <button type="button" mat-stroked-button (click)="wishlist.remove(item.id)">{{ 'wishlist.remove' | t }}</button>
+            </div>
+          </div>
+        </mat-card>
+      }
+    </div>
+  }
+</div>

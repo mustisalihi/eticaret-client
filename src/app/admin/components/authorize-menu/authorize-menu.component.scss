@@ -1,0 +1,9 @@
+.button { margin-right: 10px; }
+.node-spacer { display: inline-block; width: 48px; flex: none; }
+.folder { margin-right: 8px; }
+mat-tree {
+    background: var(--mat-sys-surface-container-low);
+    border: 0; box-shadow: var(--card-shadow);
+    border-radius: var(--radius);
+    padding: 8px;
+}

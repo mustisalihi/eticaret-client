@@ -1,0 +1,46 @@
+<div class="page">
+  <h1 class="page-title">{{ 'orders.title' | t }}</h1>
+
+  @if (loading) {
+    @for (n of [1, 2, 3]; track n) {
+      <div class="skeleton sk-row"></div>
+    }
+  } @else if (!orders.length) {
+    <app-empty-state icon="receipt_long" [title]="'orders.empty' | t" [text]="'orders.emptyText' | t">
+      <a mat-flat-button routerLink="/products/1">{{ 'basket.continue' | t }}</a>
+    </app-empty-state>
+  } @else {
+    <div class="table-scroll mat-elevation-z8">
+      <table mat-table [dataSource]="orders">
+        <ng-container matColumnDef="code">
+          <th mat-header-cell *matHeaderCellDef>{{ 'orders.code' | t }}</th>
+          <td mat-cell *matCellDef="let o" class="code">{{ o.orderCode }}</td>
+        </ng-container>
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>{{ 'orders.date' | t }}</th>
+          <td mat-cell *matCellDef="let o">{{ o.createdDate | date:'medium' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="items">
+          <th mat-header-cell *matHeaderCellDef class="text-end">{{ 'orders.items' | t }}</th>
+          <td mat-cell *matCellDef="let o" class="text-end">{{ o.itemCount }}</td>
+        </ng-container>
+        <ng-container matColumnDef="total">
+          <th mat-header-cell *matHeaderCellDef class="text-end">{{ 'orders.total' | t }}</th>
+          <td mat-cell *matCellDef="let o" class="text-end">{{ o.totalPrice | currency:'TRY':'symbol-narrow' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>{{ 'orders.status' | t }}</th>
+          <td mat-cell *matCellDef="let o">
+            <span class="chip" [class.ok]="o.completed" [class.warn]="!o.completed">{{ (o.completed ? 'orders.completed' : 'orders.pending') | t }}</span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let o" class="text-end"><button type="button" mat-stroked-button (click)="details(o)">{{ 'orders.details' | t }}</button></td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      </table>
+    </div>
+  }
+</div>

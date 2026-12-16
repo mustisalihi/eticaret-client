@@ -1,0 +1,44 @@
+<div class="page">
+  <h1 class="page-title">{{ 'checkout.title' | t }}</h1>
+
+  @if (!loading && state.items().length === 0) {
+    <app-empty-state icon="shopping_cart" [title]="'basket.empty' | t" [text]="'basket.emptyText' | t">
+      <a mat-flat-button routerLink="/products/1">{{ 'basket.continue' | t }}</a>
+    </app-empty-state>
+  } @else {
+    <div class="layout">
+      <mat-card appearance="outlined" class="form-card">
+        <form class="stack" [formGroup]="form" (ngSubmit)="placeOrder()">
+          <mat-form-field appearance="fill">
+            <mat-label>{{ 'checkout.address' | t }}</mat-label>
+            <textarea matInput id="address" rows="3" formControlName="address" [placeholder]="'checkout.addressPh' | t"></textarea>
+            <mat-error>{{ 'checkout.addressReq' | t }}</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>{{ 'checkout.note' | t }}</mat-label>
+            <input matInput id="note" formControlName="description" [placeholder]="'checkout.notePh' | t">
+          </mat-form-field>
+          <div class="actions">
+            <button type="submit" mat-flat-button [disabled]="placing">
+              <mat-icon aria-hidden="true">check_circle</mat-icon>{{ (placing ? 'checkout.placing' : 'checkout.place') | t }}
+            </button>
+          </div>
+        </form>
+      </mat-card>
+
+      <mat-card appearance="outlined" class="summary">
+        <h2>{{ 'checkout.summary' | t }}</h2>
+        <ul class="items">
+          @for (item of state.items(); track item.basketItemId) {
+            <li>
+              <span class="n">{{ item.name }} <span class="muted">× {{ item.quantity }}</span></span>
+              <span>{{ item.price * item.quantity | currency:'TRY':'symbol-narrow' }}</span>
+            </li>
+          }
+        </ul>
+        <div class="row-sum"><span>{{ 'basket.subtotal' | t }}</span><span>{{ state.total() | currency:'TRY':'symbol-narrow' }}</span></div>
+        <div class="row-sum grand"><span>{{ 'basket.total' | t }}</span><span>{{ state.total() | currency:'TRY':'symbol-narrow' }}</span></div>
+      </mat-card>
+    </div>
+  }
+</div>

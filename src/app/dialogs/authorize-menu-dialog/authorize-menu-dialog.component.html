@@ -1,0 +1,17 @@
+<div class="my-dialog">
+  <h2 mat-dialog-title class="dlg-title"><mat-icon class="ic ic-amber" aria-hidden="true">vpn_key</mat-icon>Assign roles to the {{data.name}} endpoint</h2>
+  <div mat-dialog-content matBadge="{{rolesComponent.selectedOptions.selected.length}}" matBadgeOverlap="false">
+    <p class="muted">Choose the roles that may use it.</p>
+  </div>
+  <mat-selection-list #rolesComponent>
+    @for (role of listRoles; track role) {
+      <mat-list-option selected="{{role.selected}}">
+        {{role.name}}
+      </mat-list-option>
+    }
+  </mat-selection-list>
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="closeDialog()">Cancel</button>
+    <button mat-flat-button type="button" [mat-dialog-close]="data" cdkFocusInitial (click)="assignRoles(rolesComponent)">Assign roles</button>
+  </div>
+</div>

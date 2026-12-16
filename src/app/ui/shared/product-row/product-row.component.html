@@ -1,0 +1,20 @@
+<section class="row-wrap">
+  <header>
+    <h3>{{ heading }}</h3>
+    <div class="arrows">
+      <button mat-icon-button type="button" class="arrow" (click)="scroll(-1)" aria-label="Previous"><mat-icon>chevron_left</mat-icon></button>
+      <button mat-icon-button type="button" class="arrow" (click)="scroll(1)" aria-label="Next"><mat-icon>chevron_right</mat-icon></button>
+    </div>
+  </header>
+  <div class="track" #track>
+    @if (loading) {
+      @for (n of [1, 2, 3, 4]; track n) {
+        <div class="slot"><div class="skeleton sk"></div></div>
+      }
+    } @else {
+      @for (p of products; track p.id) {
+        <div class="slot"><app-product-card [product]="p" (quickView)="quickView.emit($event)"></app-product-card></div>
+      }
+    }
+  </div>
+</section>

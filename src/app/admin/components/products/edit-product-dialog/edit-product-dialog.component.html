@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>Edit product</h2>
+<mat-dialog-content>
+  <form class="edit-form" [formGroup]="form" id="edit-form" (ngSubmit)="save()">
+    <mat-form-field appearance="fill">
+      <mat-label>Name</mat-label>
+      <input matInput id="e-name" formControlName="name">
+      <mat-error>Name must have at least 3 characters.</mat-error>
+    </mat-form-field>
+    <div class="two">
+      <mat-form-field appearance="fill">
+        <mat-label>Stock</mat-label>
+        <input matInput id="e-stock" type="number" min="0" formControlName="stock">
+        <mat-error>Enter a stock of 0 or more.</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Price</mat-label>
+        <input matInput id="e-price" type="number" min="0" step="0.01" formControlName="price">
+        <mat-error>Enter a price of 0 or more.</mat-error>
+      </mat-form-field>
+    </div>
+  </form>
+
+  <h3 class="images-title">Images</h3>
+  @if (!images().length) {
+    <p class="muted">No images yet. Use the photo icon in the table to upload some.</p>
+  } @else {
+    <div class="thumbs">
+      @for (img of images(); track img.id) {
+        <div class="thumb" [class.showcase]="img.showcase">
+          <img [src]="baseUrl() + '/' + img.path" [alt]="img.fileName" loading="lazy">
+          <button type="button" class="t-btn star" (click)="makeShowcase(img)" [matTooltip]="img.showcase ? 'Showcase image' : 'Make showcase'">
+            <mat-icon class="ic ic-amber">{{ img.showcase ? 'star' : 'star_border' }}</mat-icon>
+          </button>
+          <button type="button" class="t-btn del" (click)="removeImage(img)" matTooltip="Delete image"><mat-icon>delete</mat-icon></button>
+        </div>
+      }
+    </div>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" [mat-dialog-close]="false">Cancel</button>
+  <button mat-flat-button type="submit" form="edit-form" [disabled]="saving">Save</button>
+</mat-dialog-actions>

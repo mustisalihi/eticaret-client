@@ -1,0 +1,25 @@
+<mat-form-field appearance="fill" class="search" subscriptSizing="dynamic">
+  <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+  <input #q matInput type="search" [placeholder]="'nav.search' | t" autocomplete="off" [matAutocomplete]="auto"
+    (input)="onInput($any($event.target).value)" (keydown.enter)="onEnter($event)">
+  @if (loading) {
+    <mat-progress-spinner matSuffix mode="indeterminate" diameter="18" aria-hidden="true"></mat-progress-spinner>
+  }
+  <mat-autocomplete #auto="matAutocomplete" class="search-panel" (optionSelected)="pick($event.option.value, q)">
+    @for (s of suggestions; track s.id) {
+      <mat-option [value]="s">
+        <span class="opt">
+          @if (s.imagePath) {
+            <img [src]="s.imagePath" alt="">
+          } @else {
+            <span class="ph"><mat-icon>image</mat-icon></span>
+          }
+          <span class="n">{{ s.name }}</span>
+          <span class="p">{{ s.price | currency:'TRY':'symbol-narrow' }}</span>
+        </span>
+      </mat-option>
+    } @empty {
+      @if (searched) { <mat-option disabled>{{ 'search.noResults' | t }}</mat-option> }
+    }
+  </mat-autocomplete>
+</mat-form-field>

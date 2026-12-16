@@ -1,0 +1,17 @@
+.invalid-color{
+    color: var(--mat-sys-error);
+}
+.social-buttons {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+.spacing {
+    margin-left: 5px;
+}
+
+/* The Google iframe is light-only; matching its color-scheme keeps its background transparent in dark mode */
+.social-buttons { color-scheme: light; }
+.social-buttons asl-google-signin-button { display: inline-block; border-radius: 50%; overflow: hidden; }
+.login-options { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px -11px; }

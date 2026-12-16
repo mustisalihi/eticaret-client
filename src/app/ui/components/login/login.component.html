@@ -1,0 +1,25 @@
+<div class="auth">
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <form class="stack" [formGroup]="form" (ngSubmit)="login(form.value.usernameOrEmail, form.value.password)">
+        <h1>Login</h1>
+        <mat-form-field appearance="fill">
+          <mat-label>Username or Email</mat-label>
+          <input #txtUsernameOrEmail matInput type="text" formControlName="usernameOrEmail" id="username" autocomplete="username">
+          <mat-error>Username or Email cannot be empty.</mat-error>
+        </mat-form-field>
+        <app-password-field [control]="component['password']" label="Password"></app-password-field>
+        <div class="login-options">
+          <mat-checkbox formControlName="rememberMe">{{ 'login.remember' | t }}</mat-checkbox>
+          <div class="social-buttons">
+            <asl-google-signin-button type='icon' size='medium' theme='outline' shape='circle'></asl-google-signin-button>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" mat-flat-button>Login</button>
+          <a mat-stroked-button routerLink="/reset-password">Forgot password?</a>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

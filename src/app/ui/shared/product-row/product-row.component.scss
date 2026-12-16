@@ -1,0 +1,9 @@
+.row-wrap { margin: 32px 0; }
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+h3 { margin: 0; font-size: 1.35rem; font-weight: 500; }
+.arrows { display: flex; gap: 8px; }
+.arrow { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--mat-sys-outline-variant); background: var(--mat-sys-surface-container-low); color: var(--mat-sys-on-surface); cursor: pointer; }
+.arrow:hover { background: var(--mat-sys-surface-container-high); }
+.track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; scrollbar-width: thin; }
+.slot { flex: 0 0 240px; scroll-snap-align: start; }
+.sk { height: 330px; border-radius: 16px; }

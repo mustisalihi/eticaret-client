@@ -1,0 +1,44 @@
+<div class="page narrow">
+  <h1 class="page-title">{{ 'profile.title' | t }}</h1>
+
+  @if (loading) {
+    <div class="skeleton sk"></div>
+  } @else {
+    <mat-card appearance="outlined" class="block">
+      <mat-card-content>
+        <form class="stack" [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+          <h2>{{ 'profile.info' | t }}</h2>
+          <p class="muted">{{ 'profile.username' | t }}: <strong>{{ userName }}</strong></p>
+          <mat-form-field appearance="fill">
+            <mat-label>{{ 'profile.fullname' | t }}</mat-label>
+            <input matInput id="p-name" formControlName="fullname">
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>{{ 'profile.email' | t }}</mat-label>
+            <input matInput id="p-mail" type="email" formControlName="email">
+          </mat-form-field>
+          <div class="actions">
+            <button type="submit" mat-flat-button [disabled]="savingProfile">{{ 'profile.save' | t }}</button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="block">
+      <mat-card-content>
+        <form class="stack" [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+          <h2>{{ 'profile.password' | t }}</h2>
+          <app-password-field [control]="passwordForm.controls['current']" [label]="'profile.current' | t"></app-password-field>
+          <app-password-field [control]="passwordForm.controls['password']" [label]="'profile.new' | t" [showStrength]="true"
+            autocomplete="new-password"></app-password-field>
+          <app-password-field [control]="passwordForm.controls['confirm']" [label]="'profile.confirm' | t"
+            autocomplete="new-password" [mismatch]="passwordSubmitted && passwordForm.hasError('notSame')"
+            [mismatchText]="'profile.mismatch' | t"></app-password-field>
+          <div class="actions">
+            <button type="submit" mat-flat-button [disabled]="savingPassword">{{ 'profile.change' | t }}</button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

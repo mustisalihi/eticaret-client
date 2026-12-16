@@ -1,0 +1,76 @@
+<mat-toolbar class="app-navbar">
+  <a class="brand" routerLink="">
+    <mat-icon class="brand-icon" aria-hidden="true">storefront</mat-icon>
+    <span class="brand-text">Mini E-Ticaret</span>
+  </a>
+
+  <nav class="links">
+    <a mat-button routerLink="" routerLinkActive="current" [routerLinkActiveOptions]="{exact: true}">
+      <mat-icon class="ic ic-blue" aria-hidden="true">home</mat-icon>{{ 'nav.home' | t }}
+    </a>
+    <a mat-button routerLink="products" routerLinkActive="current">
+      <mat-icon class="ic ic-orange" aria-hidden="true">inventory_2</mat-icon>{{ 'nav.products' | t }}
+    </a>
+    @if (!authService.isAuthenticated) {
+      <a mat-button routerLink="register" routerLinkActive="current">
+        <mat-icon class="ic ic-green" aria-hidden="true">person_add</mat-icon>{{ 'nav.register' | t }}
+      </a>
+      <a mat-button routerLink="login" routerLinkActive="current">
+        <mat-icon class="ic ic-teal" aria-hidden="true">login</mat-icon>{{ 'nav.login' | t }}
+      </a>
+    } @else {
+      <button mat-button type="button" [matMenuTriggerFor]="accountMenu">
+        <mat-icon class="ic ic-indigo" aria-hidden="true">account_circle</mat-icon>{{ 'nav.account' | t }}<mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+      </button>
+    }
+  </nav>
+
+  <app-search-box class="nav-search"></app-search-box>
+
+  <span class="spacer"></span>
+
+  <button mat-button type="button" class="lang-btn" (click)="i18n.toggle()" [attr.aria-label]="'nav.language' | t" [matTooltip]="'nav.language' | t">
+    {{ i18n.lang() === 'en' ? 'TR' : 'EN' }}
+  </button>
+  <button mat-icon-button type="button" (click)="theme.toggle()" [attr.aria-label]="(theme.isDark ? 'nav.lightMode' : 'nav.darkMode') | t" [matTooltip]="(theme.isDark ? 'nav.lightMode' : 'nav.darkMode') | t">
+    <mat-icon aria-hidden="true" class="ic" [class.ic-amber]="theme.isDark" [class.ic-indigo]="!theme.isDark">{{ theme.isDark ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+  <a mat-icon-button routerLink="/wishlist" [attr.aria-label]="'nav.wishlist' | t" [matTooltip]="'nav.wishlist' | t">
+    <mat-icon aria-hidden="true" class="ic ic-pink" [matBadge]="wishlist.count()" [matBadgeHidden]="wishlist.count() === 0" matBadgeSize="small" matBadgeColor="warn">favorite_border</mat-icon>
+  </a>
+  <button mat-flat-button type="button" class="basket-btn" (click)="openBasket()">
+    <mat-icon aria-hidden="true" [matBadge]="basketState.count()" [matBadgeHidden]="basketState.count() === 0" matBadgeSize="small" matBadgeColor="warn">shopping_cart</mat-icon>{{ 'nav.basket' | t }}
+  </button>
+  <button mat-icon-button type="button" class="menu-btn" [matMenuTriggerFor]="mobileMenu" aria-label="Menu">
+    <mat-icon aria-hidden="true">menu</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-menu #accountMenu="matMenu">
+  <a mat-menu-item routerLink="/profile"><mat-icon aria-hidden="true" class="ic ic-blue">badge</mat-icon>{{ 'nav.profile' | t }}</a>
+  <a mat-menu-item routerLink="/my-orders"><mat-icon aria-hidden="true" class="ic ic-green">receipt_long</mat-icon>{{ 'nav.orders' | t }}</a>
+  <a mat-menu-item routerLink="/admin"><mat-icon aria-hidden="true" class="ic ic-amber">admin_panel_settings</mat-icon>{{ 'nav.admin' | t }}</a>
+  <mat-divider></mat-divider>
+  <button mat-menu-item type="button" class="logout-item" (click)="logOut()"><mat-icon aria-hidden="true" class="ic ic-red">logout</mat-icon>{{ 'nav.logout' | t }}</button>
+</mat-menu>
+
+<mat-menu #mobileMenu="matMenu">
+  <a mat-menu-item routerLink=""><mat-icon class="ic ic-blue" aria-hidden="true">home</mat-icon>{{ 'nav.home' | t }}</a>
+  <a mat-menu-item routerLink="products"><mat-icon class="ic ic-orange" aria-hidden="true">inventory_2</mat-icon>{{ 'nav.products' | t }}</a>
+  @if (!authService.isAuthenticated) {
+    <a mat-menu-item routerLink="register"><mat-icon class="ic ic-green" aria-hidden="true">person_add</mat-icon>{{ 'nav.register' | t }}</a>
+    <a mat-menu-item routerLink="login"><mat-icon class="ic ic-teal" aria-hidden="true">login</mat-icon>{{ 'nav.login' | t }}</a>
+  } @else {
+    <a mat-menu-item routerLink="/profile"><mat-icon aria-hidden="true" class="ic ic-blue">badge</mat-icon>{{ 'nav.profile' | t }}</a>
+    <a mat-menu-item routerLink="/my-orders"><mat-icon aria-hidden="true" class="ic ic-green">receipt_long</mat-icon>{{ 'nav.orders' | t }}</a>
+    <a mat-menu-item routerLink="/admin"><mat-icon aria-hidden="true" class="ic ic-amber">admin_panel_settings</mat-icon>{{ 'nav.admin' | t }}</a>
+    <button mat-menu-item type="button" class="logout-item" (click)="logOut()"><mat-icon aria-hidden="true" class="ic ic-red">logout</mat-icon>{{ 'nav.logout' | t }}</button>
+  }
+</mat-menu>
+
+<ngx-spinner size="default" name="s1" type="ball-spin-clockwise"></ngx-spinner>
+<ngx-spinner size="default" name="s2" type="ball-fall"></ngx-spinner>
+<ngx-spinner size="default" name="s3" type="ball-clip-rotate"></ngx-spinner>
+
+<!-- the routed component is loaded here -->
+<router-outlet></router-outlet>

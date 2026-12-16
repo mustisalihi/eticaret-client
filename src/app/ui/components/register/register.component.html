@@ -1,0 +1,34 @@
+<div class="auth">
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <form class="stack" [formGroup]="form" (ngSubmit)="onSubmit(form.value)">
+        <h1>Create Account</h1>
+        <mat-form-field appearance="fill">
+          <mat-label>Fullname</mat-label>
+          <input matInput formControlName="fullName" id="fullname" autocomplete="name">
+          @if (component.fullName.errors?.required) { <mat-error>Fullname cannot be empty.</mat-error> }
+          @else if (component.fullName.errors?.minlength || component.fullName.errors?.maxlength) {
+            <mat-error>Fullname must be between 3 and 20 characters.</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>Username</mat-label>
+          <input matInput formControlName="userName" id="username" autocomplete="username">
+          <mat-error>Username cannot be empty.</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" id="email" autocomplete="email">
+          @if (component.email.errors?.required) { <mat-error>Email cannot be empty.</mat-error> }
+          @else if (component.email.errors?.email) { <mat-error>Enter the email properly.</mat-error> }
+        </mat-form-field>
+        <app-password-field [control]="component['password']" label="Password" [showStrength]="true" autocomplete="new-password"></app-password-field>
+        <app-password-field [control]="component['confirmPassword']" label="Confirm Password" autocomplete="new-password"
+          [mismatch]="submitted && form.hasError('notSame')" mismatchText="Confirm password."></app-password-field>
+        <div class="actions">
+          <button type="submit" mat-flat-button>Create Account</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

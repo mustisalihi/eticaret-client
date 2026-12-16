@@ -1,0 +1,30 @@
+<article class="p-card">
+  <div class="media">
+    <a [routerLink]="['/product', product.id]" class="img-link" [attr.aria-label]="product.name">
+      @if (product.imageUrl) {
+        <img [src]="product.imageUrl" [alt]="product.name" loading="lazy">
+      } @else {
+        <mat-icon class="no-img" aria-hidden="true">image</mat-icon>
+      }
+    </a>
+    <button mat-icon-button type="button" class="chip-btn wish" (click)="toggleWish()" [class.on]="wishlist.has(product.id)"
+      [attr.aria-label]="(wishlist.has(product.id) ? 'product.wishRemove' : 'product.wishAdd') | t">
+      <mat-icon class="ic ic-pink" aria-hidden="true">{{ wishlist.has(product.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+    </button>
+    <button mat-icon-button type="button" class="chip-btn quick" (click)="quickView.emit(product)" [attr.aria-label]="'product.quickView' | t">
+      <mat-icon class="ic ic-blue" aria-hidden="true">visibility</mat-icon>
+    </button>
+    @if (product.stock === 0) {
+      <span class="stock out">{{ 'product.outOfStock' | t }}</span>
+    } @else if (product.stock <= 5) {
+      <span class="stock low">{{ 'product.onlyLeft' | t: { n: product.stock } }}</span>
+    }
+  </div>
+  <div class="body">
+    <a class="name" [routerLink]="['/product', product.id]">{{ product.name }}</a>
+    <div class="price">{{ product.price | currency:'TRY':'symbol-narrow' }}</div>
+    <button type="button" mat-flat-button class="w-100" (click)="add()" [disabled]="product.stock === 0 || adding">
+      <mat-icon aria-hidden="true">add_shopping_cart</mat-icon>{{ 'product.add' | t }}
+    </button>
+  </div>
+</article>

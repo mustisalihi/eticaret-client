@@ -1,0 +1,11 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.create-product{
+    margin: 5px 5px 5px;
+}.qr-layout { width: 100%; }
+.qr-grid { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 16px; align-items: start; }
+.qr-fields { display: flex; flex-direction: column; }
+@media (max-width: 720px) { .qr-grid { grid-template-columns: 1fr; } }

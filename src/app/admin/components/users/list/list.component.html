@@ -1,0 +1,32 @@
+<div class="mat-elevation-z8 table-scroll">
+    <table mat-table [dataSource]="dataSource">
+      <ng-container matColumnDef="fullName">
+        <th mat-header-cell *matHeaderCellDef> Fullname </th>
+        <td mat-cell *matCellDef="let element"> {{element.fullName}}</td>
+      </ng-container>
+      <ng-container matColumnDef="userName">
+        <th mat-header-cell *matHeaderCellDef> Username </th>
+        <td mat-cell *matCellDef="let element"> {{element.userName}} </td>
+      </ng-container>
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef> Email </th>
+        <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+      </ng-container>
+      <ng-container matColumnDef="twoFactorEnabled">
+        <th mat-header-cell *matHeaderCellDef> Two factor </th>
+        <td mat-cell *matCellDef="let element">
+          <mat-icon class="ic" [class.ic-green]="element.twoFactorEnabled" [class.ic-red]="!element.twoFactorEnabled"
+            [matTooltip]="element.twoFactorEnabled ? 'Enabled' : 'Disabled'">{{ element.twoFactorEnabled ? 'check_circle' : 'cancel' }}</mat-icon>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="role">
+        <th mat-header-cell *matHeaderCellDef> Role </th>
+        <td mat-cell *matCellDef="let element">
+            <button matButton="tonal" type="button" (click)="assignRole(element.id)"><mat-icon aria-hidden="true">manage_accounts</mat-icon>Assign role</button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+    <mat-paginator (page)="pageChanged()" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons aria-label="Select page of users"></mat-paginator>
+</div>

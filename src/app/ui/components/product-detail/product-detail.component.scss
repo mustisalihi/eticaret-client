@@ -1,0 +1,28 @@
+.crumbs { margin-bottom: 16px; }
+.crumbs a { color: var(--mat-sys-primary); text-decoration: none; }
+.detail { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.main { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 20px; overflow: hidden; background: var(--mat-sys-surface-container); border: 1px solid var(--mat-sys-outline-variant); }
+.main img { width: 100%; height: 100%; object-fit: cover; }
+.no-img { font-size: 96px; width: 96px; height: 96px; color: var(--mat-sys-outline); }
+.thumbs { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; padding-bottom: 4px; }
+.thumb { flex: 0 0 76px; height: 76px; padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; background: transparent; cursor: pointer; }
+.thumb.on { border-color: var(--mat-sys-primary); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.info { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+h1 { margin: 0; font-size: 1.9rem; font-weight: 500; }
+.price { font-size: 2rem; font-weight: 600; color: var(--mat-sys-primary); }
+.qty-row { display: flex; align-items: center; gap: 14px; }
+.muted { color: var(--mat-sys-on-surface-variant); }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--mat-sys-outline-variant); border-radius: 99px; }
+.step { display: inline-flex; border: 0; background: transparent; padding: 8px; border-radius: 50%; color: var(--mat-sys-on-surface); cursor: pointer; }
+.step:disabled { opacity: .35; cursor: default; }
+.qty { min-width: 40px; text-align: center; font-weight: 500; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.actions .btn { display: inline-flex; align-items: center; gap: 6px; }
+.sk-main { aspect-ratio: 1; border-radius: 20px; }
+.sk-line { height: 22px; margin-bottom: 16px; }
+.w60 { width: 60%; height: 34px; }
+.w30 { width: 30%; }
+@media (max-width: 860px) { .detail { grid-template-columns: 1fr; gap: 20px; } }
+.actions .wish { min-width: 48px; width: 48px; padding: 0; }
+.actions .wish mat-icon { margin: 0; }

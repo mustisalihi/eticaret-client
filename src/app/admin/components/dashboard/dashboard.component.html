@@ -1,0 +1,73 @@
+<div class="dash">
+  @if (loading && !stats) {
+    @for (n of [1, 2, 3, 4]; track n) {
+      <div class="skeleton sk-tile"></div>
+    }
+  } @else if (failed && !stats) {
+    <div class="notice warn wide">Dashboard numbers could not be loaded. Check that the API is running and your role may read the dashboard.</div>
+  } @else if (stats) {
+    <a mat-ripple class="tile" routerLink="/admin/orders">
+      <mat-icon class="ic ic-green">payments</mat-icon>
+      <span class="label">Revenue</span>
+      <strong>{{ stats.revenue | currency:'TRY':'symbol-narrow' }}</strong>
+      <small>from completed orders</small>
+    </a>
+    <a mat-ripple class="tile" routerLink="/admin/orders">
+      <mat-icon class="ic ic-blue">receipt_long</mat-icon>
+      <span class="label">Orders</span>
+      <strong>{{ stats.totalOrders }}</strong>
+      <small>{{ stats.pendingOrders }} pending · {{ stats.completedOrders }} completed</small>
+    </a>
+    <a mat-ripple class="tile" routerLink="/admin/products">
+      <mat-icon class="ic ic-orange">inventory_2</mat-icon>
+      <span class="label">Products</span>
+      <strong>{{ stats.totalProducts }}</strong>
+      <small [class.warn]="stats.lowStockProducts > 0">{{ stats.lowStockProducts }} low on stock</small>
+    </a>
+    <a mat-ripple class="tile" routerLink="/admin/users">
+      <mat-icon class="ic ic-teal">people</mat-icon>
+      <span class="label">Users</span>
+      <strong>{{ stats.totalUsers }}</strong>
+      <small>registered accounts</small>
+    </a>
+
+    <mat-card appearance="outlined" class="panel chart-panel">
+        <div class="panel-head">
+          <h2>Orders per day</h2>
+          <mat-button-toggle-group [value]="days" (change)="setDays($event.value)" aria-label="Range" hideSingleSelectionIndicator>
+            @for (d of [7, 14, 30]; track d) {
+              <mat-button-toggle [value]="d">{{ d }}d</mat-button-toggle>
+            }
+          </mat-button-toggle-group>
+        </div>
+        <svg class="chart" [attr.viewBox]="'0 0 ' + chartWidth + ' ' + chartHeight" role="img" aria-label="Orders per day">
+          @for (g of gridLines; track g.y) {
+            <line class="grid" [attr.x1]="34" [attr.x2]="chartWidth - 8" [attr.y1]="g.y" [attr.y2]="g.y"></line>
+            <text class="axis" [attr.x]="28" [attr.y]="g.y + 4" text-anchor="end">{{ g.value }}</text>
+          }
+          @for (b of bars; track $index; let i = $index) {
+            <rect class="bar" [attr.x]="b.x" [attr.y]="b.y" [attr.width]="barWidth" [attr.height]="b.h" rx="4"><title>{{ b.label }}: {{ b.count }}</title></rect>
+            @if (b.count > 0) {
+              <text class="val" [attr.x]="b.x + barWidth / 2" [attr.y]="b.y - 5" text-anchor="middle">{{ b.count }}</text>
+            }
+            @if (i % labelEvery() === 0) {
+              <text class="axis" [attr.x]="b.x + barWidth / 2" [attr.y]="chartHeight - 8" text-anchor="middle">{{ b.label }}</text>
+            }
+          }
+        </svg>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="panel live">
+        <div class="panel-head"><h2>Live orders</h2><span class="dot" title="Connected to the order hub"></span></div>
+        @if (!liveOrders.length) {
+          <p class="muted">New orders show up here the moment they are placed.</p>
+        } @else {
+          <ul>
+            @for (o of liveOrders; track $index) {
+              <li><mat-icon class="ic ic-amber">notifications_active</mat-icon><span>{{ o.message }}</span><small>{{ o.time | date:'shortTime' }}</small></li>
+            }
+          </ul>
+        }
+    </mat-card>
+  }
+</div>

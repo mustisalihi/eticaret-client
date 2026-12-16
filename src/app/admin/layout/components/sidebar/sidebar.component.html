@@ -1,0 +1,20 @@
+<mat-list role="list" class="admin-nav">
+    <a mat-list-item role="listitem" routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <mat-icon matListItemIcon class="ic ic-blue">dashboard</mat-icon><span matListItemTitle>Dashboard</span>
+    </a>
+    <a mat-list-item role="listitem" routerLink="products" routerLinkActive="active">
+        <mat-icon matListItemIcon class="ic ic-orange">inventory_2</mat-icon><span matListItemTitle>Products</span>
+    </a>
+    <a mat-list-item role="listitem" routerLink="orders" routerLinkActive="active">
+        <mat-icon matListItemIcon class="ic ic-green">receipt_long</mat-icon><span matListItemTitle>Orders</span>
+    </a>
+    <a mat-list-item role="listitem" routerLink="authorize-menu" routerLinkActive="active">
+        <mat-icon matListItemIcon class="ic ic-amber">vpn_key</mat-icon><span matListItemTitle>Authorize Menu</span>
+    </a>
+    <a mat-list-item role="listitem" routerLink="roles" routerLinkActive="active">
+        <mat-icon matListItemIcon class="ic ic-purple">security</mat-icon><span matListItemTitle>Roles</span>
+    </a>
+    <a mat-list-item role="listitem" routerLink="users" routerLinkActive="active">
+        <mat-icon matListItemIcon class="ic ic-teal">people</mat-icon><span matListItemTitle>Users</span>
+    </a>
+</mat-list>

@@ -1,0 +1,8 @@
+<h2 mat-dialog-title class="dlg-title"><mat-icon class="ic ic-red" aria-hidden="true">delete</mat-icon>Delete {{ data.name }}?</h2>
+<div mat-dialog-content>
+  <p class="muted">This can't be undone.</p>
+</div>
+<div mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="closeDialog()">Cancel</button>
+  <button mat-flat-button type="button" class="danger" [mat-dialog-close]="data" cdkFocusInitial>Delete</button>
+</div>

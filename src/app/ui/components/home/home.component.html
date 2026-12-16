@@ -1,0 +1,45 @@
+<section class="hero">
+  <div class="hero-inner">
+    <h1>{{ 'home.heroTitle' | t }}</h1>
+    <p>{{ 'home.heroText' | t }}</p>
+    <div class="cta">
+      <a mat-flat-button routerLink="/products/1"><mat-icon aria-hidden="true">storefront</mat-icon>{{ 'home.shop' | t }}</a>
+      @if (!authService.isAuthenticated) {
+        <a mat-stroked-button routerLink="/register">{{ 'home.join' | t }}</a>
+      }
+    </div>
+  </div>
+</section>
+
+<div class="page">
+  <section class="picks">
+    <h3>{{ 'home.picks' | t }}</h3>
+    <div class="tiles">
+      @for (pick of picks; track pick.key) {
+        <a class="tile" [routerLink]="['/products', 1]" [queryParams]="pick.params">
+          <mat-icon aria-hidden="true">{{ pick.icon }}</mat-icon>
+          <span>{{ pick.key | t }}</span>
+        </a>
+      }
+    </div>
+  </section>
+
+  <app-product-row [heading]="'home.new' | t" [products]="newest" [loading]="loading" (quickView)="openQuickView($event)"></app-product-row>
+  <app-product-row [heading]="'home.value' | t" [products]="bestValue" [loading]="loading" (quickView)="openQuickView($event)"></app-product-row>
+
+  <app-recently-viewed></app-recently-viewed>
+
+  <section class="how">
+    <h3>{{ 'home.how' | t }}</h3>
+    <div class="steps">
+      @for (step of steps; track step.title; let i = $index) {
+        <div class="step">
+          <span class="num">{{ i + 1 }}</span>
+          <mat-icon aria-hidden="true">{{ step.icon }}</mat-icon>
+          <h5>{{ step.title | t }}</h5>
+          <p>{{ step.text | t }}</p>
+        </div>
+      }
+    </div>
+  </section>
+</div>

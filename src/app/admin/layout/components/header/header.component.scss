@@ -1,0 +1,25 @@
+.admin-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 12px 12px 0;
+    padding: 14px 20px;
+    background: var(--mat-sys-surface-container-low);
+    border: 0; box-shadow: var(--card-shadow);
+    border-radius: 16px;
+}
+h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 500;
+}
+span {
+    color: var(--mat-sys-on-surface-variant);
+    font-size: 0.9rem;
+}
+.head-icon {
+    color: var(--mat-sys-primary);
+}
+@media (max-width: 575.98px) {
+    span { display: none; }
+}

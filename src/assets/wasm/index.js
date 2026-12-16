@@ -1,0 +1,1 @@
+// console.log('index.js file in assets/wasm directory is loaded');
